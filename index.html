@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7faf2">
+  <meta name="description" content="Chilli AI — a friendly field companion that checks chilli leaf photos for signs of disease and tells you what to do next.">
+  <title>Chilli AI — Your Chilli Leaf Field Companion</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================= HEADER ============================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Chilli AI — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <path d="M25.4 4.6C16.5 4.9 9.4 7.4 6.8 13.6c-1.7 4 .1 8.8 4.4 10.2 6.8 2.1 13.4-4.4 14.2-19.2Z"/>
+            <path class="brand-vein" d="M8.6 24.2c4.5-5.7 8.6-9 14.7-13M14.2 18.6l-1.3-5.7m5.5.4 4.7.6"/>
+          </svg>
+        </span>
+        <span class="brand-word">Chilli<span class="brand-accent">AI</span></span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#detect">Check a Leaf</a>
+        <a href="#converter">Field Guide</a>
+        <a href="#models">Models</a>
+        <a href="#history">History</a>
+        <a href="#dashboard">Dashboard</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm header-cta" href="#detect">Check my leaf</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================= HERO ============================= -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> GROWN WITH CARE · CHECKED WITH AI</p>
+          <h1>Your chilli leaves, <span class="grad hand-underline">seen clearly.</span></h1>
+          <p class="hero-sub">Snap a photo of a chilli leaf. Chilli AI looks for signs of common leaf diseases and tells you, in plain language, what it found and what you can do next. No jargon. No guesswork.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#detect">Check my leaf <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="#converter">Use the field guide <span aria-hidden="true">↓</span></a>
+          </div>
+
+          <ul class="hero-stats" aria-label="What Chilli AI offers">
+            <li>
+              <strong>3</strong>
+              <span>YOLO models<br><small>v5 · v7 · v8</small></span>
+            </li>
+            <li>
+              <strong>6</strong>
+              <span>Leaf conditions<br><small>in our dataset</small></span>
+            </li>
+            <li>
+              <strong>1</strong>
+              <span>Photo per check<br><small>quick &amp; simple</small></span>
+            </li>
+          </ul>
+
+          <p class="hero-note"><span class="dot-live" aria-hidden="true"></span> Works from a single photo · No camera needed · Your images stay in your browser</p>
+
+          <div class="trust-strip" aria-label="Who this is for">
+            <div class="trust-avatars" aria-hidden="true">
+              <span>👩🏽‍🌾</span><span>👨🏻‍🌾</span><span>🧑🏾‍🌾</span>
+            </div>
+            <span>Built for <strong>small growers</strong>, students and field researchers.</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-grid"></div>
+          <div class="art-glow"></div>
+
+          <svg class="leaf-illustration" viewBox="0 0 480 420">
+            <defs>
+              <linearGradient id="leafFill" x1="0" x2="1" y1="1" y2="0">
+                <stop offset="0" stop-color="#1c6b45"/>
+                <stop offset=".55" stop-color="#3f9a5f"/>
+                <stop offset="1" stop-color="#9ccb74"/>
+              </linearGradient>
+              <linearGradient id="leafVein" x1="0" x2="1" y1="1" y2="0">
+                <stop offset="0" stop-color="#cfe6a6"/>
+                <stop offset="1" stop-color="#f2f9dc"/>
+              </linearGradient>
+              <filter id="leafShadow" x="-30%" y="-30%" width="160%" height="170%">
+                <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1c6b45" flood-opacity=".22"/>
+              </filter>
+            </defs>
+            <path d="M235 334C177 279 102 265 97 186 91 103 170 49 319 54c20 147-10 224-84 272Z" fill="url(#leafFill)" filter="url(#leafShadow)"/>
+            <path d="M235 334c16-87 45-171 84-280M238 322c-28-67-73-112-130-136m148 86c-4-46 5-86 30-119m-49 167c-44-41-91-62-143-70" fill="none" stroke="url(#leafVein)" stroke-linecap="round" stroke-width="4" opacity=".8"/>
+            <path d="M191 104c-23 27-32 58-26 91m102-117c-19 25-27 53-23 84m-74 57c23 13 42 30 56 52" fill="none" stroke="#b6d892" stroke-linecap="round" stroke-width="2" opacity=".55"/>
+            <path d="m233 334 15 34" fill="none" stroke="#4a7a3f" stroke-linecap="round" stroke-width="8"/>
+            <circle cx="181" cy="169" r="13" fill="#d2a653" opacity=".85"/>
+            <circle cx="265" cy="118" r="9" fill="#dbb65f" opacity=".8"/>
+            <circle cx="209" cy="246" r="7" fill="#d4ae5e" opacity=".8"/>
+            <rect x="168" y="156" width="86" height="86" fill="none" stroke="#eaffd0" stroke-width="2" stroke-dasharray="6 6" opacity=".85"/>
+            <rect x="245" y="99" width="62" height="56" fill="none" stroke="#eaffd0" stroke-width="2" stroke-dasharray="6 6" opacity=".7"/>
+          </svg>
+
+          <div class="scan-sweep"><span class="scan-line"></span></div>
+
+          <span class="corner corner-tl"></span>
+          <span class="corner corner-tr"></span>
+          <span class="corner corner-bl"></span>
+          <span class="corner corner-br"></span>
+
+          <div class="art-chip chip-top"><span class="dot-live"></span> FIELD SCAN · READY</div>
+          <div class="art-chip chip-bottom"><small>MODEL</small> YOLOv8</div>
+          <div class="art-caption">FIELD NOTE 01 — CHILLI LEAF</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= DETECTION ============================= -->
+    <section class="section" id="detect">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">01 / Check a leaf</p>
+            <h2>Give your leaf a <span class="grad hand-underline">closer look.</span></h2>
+          </div>
+          <p class="section-lead">Upload a clear photo, choose a model, and we’ll ask our Python service for a prediction. You’ll always see exactly what the model returned — never a made‑up answer.</p>
+        </div>
+
+        <div class="detect-grid">
+          <!-- Upload panel -->
+          <form class="panel upload-panel" id="prediction-form" novalidate>
+            <div class="panel-head">
+              <div>
+                <p class="kicker kicker-sm">Add a photo</p>
+                <h3>Your leaf image</h3>
+              </div>
+              <span class="api-pill" id="api-pill" data-state="checking" role="button" tabindex="0" title="Click to re-check the prediction API">
+                <span class="api-dot" aria-hidden="true"></span>
+                <span id="api-pill-text">Checking service…</span>
+              </span>
+            </div>
+
+            <fieldset class="field">
+              <legend class="field-label">Which model should look?</legend>
+              <div class="model-choices">
+                <label class="model-choice">
+                  <input type="radio" name="model" value="YOLOv5">
+                  <span class="model-choice-body"><strong>YOLOv5</strong><small>Quick class</small></span>
+                </label>
+                <label class="model-choice">
+                  <input type="radio" name="model" value="YOLOv7">
+                  <span class="model-choice-body"><strong>YOLOv7</strong><small>Marks spots</small></span>
+                </label>
+                <label class="model-choice">
+                  <input type="radio" name="model" value="YOLOv8" checked>
+                  <span class="model-choice-body"><strong>YOLOv8</strong><small>Recommended</small></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <input id="image-input" name="image" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" hidden>
+
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-controls="image-input" aria-label="Choose or drop a chilli leaf photo">
+              <span class="dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+              </span>
+              <strong>Drop a leaf photo here</strong>
+              <span class="dropzone-sub">or <span class="browse">browse your files</span></span>
+              <small>JPG, JPEG or PNG · up to 10 MB</small>
+            </div>
+
+            <div class="file-row" id="file-row" hidden>
+              <span class="file-check" aria-hidden="true">✓</span>
+              <span class="file-meta">
+                <strong id="file-name"></strong>
+                <small id="file-size"></small>
+              </span>
+              <button class="icon-btn" id="remove-file" type="button" aria-label="Remove selected image">×</button>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="analyze-btn" type="submit" disabled>
+              <span class="btn-label">Analyze image</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+
+            <p class="form-message" id="form-message" role="status" aria-live="polite">
+              We’ll send your photo to the Python service at <code id="api-url-display">http://127.0.0.1:8000</code>.
+            </p>
+          </form>
+
+          <!-- Preview + result panel -->
+          <div class="panel preview-panel">
+            <div class="panel-head">
+              <div>
+                <p class="kicker kicker-sm">Preview</p>
+                <h3>Photo &amp; result</h3>
+              </div>
+              <span class="preview-state" id="preview-state">WAITING FOR A PHOTO</span>
+            </div>
+
+            <div class="preview-frame" id="preview-frame">
+              <div class="preview-empty" id="preview-empty">
+                <span class="preview-leaf" aria-hidden="true">✳</span>
+                <strong>Your photo preview</strong>
+                <span>The leaf you upload will appear here.</span>
+              </div>
+              <div class="preview-media" id="preview-media" hidden>
+                <img id="image-preview" alt="Selected chilli leaf preview">
+                <div class="boxes" id="boxes" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="result-card" id="result-card" hidden aria-live="polite">
+              <div class="result-top">
+                <span class="status-chip" id="result-status">—</span>
+                <span class="result-stamp" id="result-date">—</span>
+              </div>
+
+              <div class="result-body">
+                <div>
+                  <p class="micro-label">The model saw</p>
+                  <h3 class="result-class" id="result-class">—</h3>
+                </div>
+                <div class="result-confidence">
+                  <p class="micro-label">How sure it is</p>
+                  <strong id="result-confidence">—</strong>
+                  <div class="confidence-bar"><span id="confidence-fill"></span></div>
+                </div>
+              </div>
+
+              <dl class="result-meta">
+                <div><dt>Model used</dt><dd id="result-model">—</dd></div>
+                <div><dt>What we saw</dt><dd id="result-boxes">—</dd></div>
+                <div><dt>Speed</dt><dd id="result-time">—</dd></div>
+              </dl>
+
+              <div class="result-info">
+                <h4>What this likely means</h4>
+                <p id="result-description"></p>
+                <h4>What you can do next</h4>
+                <ul class="precautions" id="result-precautions"></ul>
+              </div>
+
+              <div class="result-actions">
+                <button class="btn btn-outline" type="button" id="download-btn">Save this result</button>
+                <button class="btn btn-ghost" type="button" id="send-to-converter">Open in field guide →</button>
+                <span class="hint">A screening aid only — please confirm with an agricultural expert.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= CONVERTER ============================= -->
+    <section class="section section-alt" id="converter">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">02 / Field guide</p>
+            <h2>Turn results into <span class="grad hand-underline">next steps.</span></h2>
+          </div>
+          <p class="section-lead">This little converter takes what the model returned and translates it into a friendly severity level and an action plan — so you know what to do next.</p>
+        </div>
+
+        <div class="converter-panel">
+          <div class="converter-card">
+            <h3>Tell us what the model said</h3>
+            <p class="converter-sub">Use the values from your last prediction, or enter them manually.</p>
+
+            <form class="converter-form" id="converter-form">
+              <div class="converter-field">
+                <label for="conv-class">Predicted class</label>
+                <select id="conv-class" name="class">
+                  <option value="healthy">Healthy</option>
+                  <option value="bacterial spot">Bacterial spot</option>
+                  <option value="cercospora leaf spot">Cercospora leaf spot</option>
+                  <option value="anthracnose">Anthracnose</option>
+                  <option value="powdery mildew">Powdery mildew</option>
+                  <option value="leaf curl">Leaf curl</option>
+                  <option value="unknown">Other / not listed</option>
+                </select>
+              </div>
+
+              <div class="converter-field-row">
+                <div class="converter-field">
+                  <label for="conv-confidence">Confidence (%)</label>
+                  <input id="conv-confidence" name="confidence" type="number" min="0" max="100" step="0.1" placeholder="e.g. 94.8" inputmode="decimal">
+                </div>
+                <div class="converter-field">
+                  <label for="conv-boxes">Boxes detected</label>
+                  <input id="conv-boxes" name="boxes" type="number" min="0" max="999" step="1" placeholder="e.g. 2" inputmode="numeric">
+                </div>
+              </div>
+
+              <p class="converter-hint">Tip: the boxes field is optional. Leave it blank if the model didn’t return any.</p>
+
+              <button class="btn btn-primary" type="submit">Convert to action plan <span aria-hidden="true">→</span></button>
+            </form>
+          </div>
+
+          <div class="converter-output" id="converter-output" aria-live="polite">
+            <div class="converter-empty" id="converter-empty">
+              <span class="emoji" aria-hidden="true">🌱</span>
+              <strong>Your action plan will appear here.</strong>
+              <span>Fill in the class and confidence, then press “Convert to action plan”.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= MODELS ============================= -->
+    <section class="section" id="models">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">03 / Meet the models</p>
+            <h2>Three ways to <span class="grad hand-underline">see a leaf.</span></h2>
+          </div>
+          <p class="section-lead">Each model is a little different. We only show accuracy and speed figures when a real evaluation was recorded — otherwise the card says so.</p>
+        </div>
+
+        <div class="model-grid">
+          <article class="model-card" data-model-card="YOLOv5">
+            <div class="model-top">
+              <span class="model-badge">Classification</span>
+              <span class="model-index">01</span>
+            </div>
+            <h3>YOLOv5</h3>
+            <p class="model-desc">A steady, well‑travelled model. It looks at the whole photo and names the most likely condition. A good, quick first opinion.</p>
+            <dl class="model-metrics">
+              <div><dt>Test accuracy</dt><dd data-metric="accuracy">Not recorded</dd></div>
+              <div><dt>Speed</dt><dd data-metric="inference">Not recorded</dd></div>
+              <div><dt>What it gives you</dt><dd>One class name</dd></div>
+            </dl>
+            <button class="btn btn-outline btn-block" type="button" data-select-model="YOLOv5">Use YOLOv5</button>
+          </article>
+
+          <article class="model-card" data-model-card="YOLOv7">
+            <div class="model-top">
+              <span class="model-badge">Detection</span>
+              <span class="model-index">02</span>
+            </div>
+            <h3>YOLOv7</h3>
+            <p class="model-desc">A spot‑finder. It draws boxes around areas it thinks are diseased, so you can see exactly where to look. Needs good box labels to train.</p>
+            <dl class="model-metrics">
+              <div><dt>Test accuracy</dt><dd data-metric="accuracy">Not recorded</dd></div>
+              <div><dt>Speed</dt><dd data-metric="inference">Not recorded</dd></div>
+              <div><dt>What it gives you</dt><dd>Boxes + class</dd></div>
+            </dl>
+            <button class="btn btn-outline btn-block" type="button" data-select-model="YOLOv7">Use YOLOv7</button>
+          </article>
+
+          <article class="model-card model-card-featured" data-model-card="YOLOv8">
+            <div class="model-top">
+              <span class="model-badge model-badge-light">Classification</span>
+              <span class="model-index">03 · Our pick</span>
+            </div>
+            <h3>YOLOv8</h3>
+            <p class="model-desc">The newest of the three. Fast and clear, and the one we use by default. Just upload a photo and it will give its best guess.</p>
+            <dl class="model-metrics">
+              <div><dt>Test accuracy</dt><dd data-metric="accuracy">Not recorded</dd></div>
+              <div><dt>Speed</dt><dd data-metric="inference">Not recorded</dd></div>
+              <div><dt>What it gives you</dt><dd>One class name</dd></div>
+            </dl>
+            <button class="btn btn-lime btn-block" type="button" data-select-model="YOLOv8">Use YOLOv8</button>
+          </article>
+        </div>
+
+        <p class="footnote"><span aria-hidden="true">ⓘ</span> Model cards describe how each model works — not a claim that every model has a trained checkpoint on your machine. Accuracy and speed are filled from <code>MODEL_METRICS</code> in <code>script.js</code>, or from <code>GET /metrics</code> if your Flask service exposes them.</p>
+      </div>
+    </section>
+
+    <!-- ============================= ABOUT ============================= -->
+    <section class="section section-alt" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <p class="kicker">04 / About this project</p>
+          <h2>Made by students. <span class="grad hand-underline">For real growers.</span></h2>
+          <p>Chilli AI started as an MCA minor project with a simple question: could a phone photo help a small chilli grower spot trouble early? We built a small, honest tool that pairs a friendly web page with a Python service trained to look for six common leaf conditions.</p>
+          <p>We show only what the model actually returned — the class, its confidence, and any spots it marked. No pretend answers, no made‑up numbers. If the service isn’t running, we tell you that clearly.</p>
+
+          <div class="tech-chips" aria-label="Technologies used">
+            <span>HTML5</span><span>CSS3</span><span>Vanilla JavaScript</span>
+            <span>Fetch API</span><span>Flask REST</span><span>Python</span>
+            <span>YOLOv5 / v7 / v8</span><span>OpenCV</span>
+          </div>
+
+          <p class="disclaimer">This is a screening aid, not a diagnosis. Please confirm with a qualified agricultural professional before any treatment decision.</p>
+        </div>
+
+        <div class="panel flow-panel">
+          <p class="kicker kicker-sm">How it works</p>
+          <h3>From photo to plan, in six steps</h3>
+          <ol class="flow-list">
+            <li><span>01</span><div><strong>You upload a leaf photo</strong><small>Just one JPG or PNG</small></div></li>
+            <li><span>02</span><div><strong>Your browser checks it</strong><small>Size, type and a quick preview</small></div></li>
+            <li><span>03</span><div><strong>We ask the Python service</strong><small>POST /predict with image + model</small></div></li>
+            <li><span>04</span><div><strong>The model takes a look</strong><small>Your configured YOLO checkpoint runs</small></div></li>
+            <li><span>05</span><div><strong>We get an answer back</strong><small>Class, confidence, optional boxes</small></div></li>
+            <li><span>06</span><div><strong>You see it, plainly</strong><small>Saved in your browser for later</small></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= HISTORY ============================= -->
+    <section class="section" id="history">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">05 / Your history</p>
+            <h2>Every check, <span class="grad hand-underline">kept on your device.</span></h2>
+          </div>
+          <p class="section-lead">Your predictions are saved in this browser only — they never leave your device. Clear them any time you like.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="kicker kicker-sm">Your past checks</p>
+              <h3>Recent look‑ups <span class="count-badge" id="history-count">0</span></h3>
+            </div>
+            <button class="btn btn-ghost btn-sm" type="button" id="clear-history">Clear history</button>
+          </div>
+
+          <div class="history-list" id="history-list"></div>
+
+          <div class="empty-state" id="history-empty">
+            <span class="empty-icon" aria-hidden="true">🗂</span>
+            <strong>Nothing here yet</strong>
+            <span>Run your first check and it will appear here with the model used, the confidence and the time.</span>
+            <a class="btn btn-outline btn-sm" href="#detect">Check a leaf</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= DASHBOARD ============================= -->
+    <section class="section section-alt" id="dashboard">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">06 / Your dashboard</p>
+            <h2>What the numbers <span class="grad hand-underline">actually say.</span></h2>
+          </div>
+          <p class="section-lead">Live counts pulled from the checks you’ve made in this browser — nothing invented, nothing padded.</p>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card">
+            <p class="micro-label">Total checks</p>
+            <strong id="stat-total">0</strong>
+            <span class="stat-foot">All analyses in this browser</span>
+          </article>
+          <article class="stat-card stat-card-green">
+            <p class="micro-label">Looking healthy</p>
+            <strong id="stat-healthy">0</strong>
+            <span class="stat-foot">Classified as healthy</span>
+          </article>
+          <article class="stat-card stat-card-clay">
+            <p class="micro-label">Needs attention</p>
+            <strong id="stat-diseased">0</strong>
+            <span class="stat-foot">Any non‑healthy class</span>
+          </article>
+          <article class="stat-card">
+            <p class="micro-label">Favourite model</p>
+            <strong id="stat-model">—</strong>
+            <span class="stat-foot">Most used in your checks</span>
+          </article>
+        </div>
+
+        <div class="chart-grid">
+          <div class="panel chart-panel">
+            <div class="chart-head"><h3>Healthy vs needs attention</h3><span class="chart-tag">ALL TIME</span></div>
+            <canvas id="chart-donut" role="img" aria-label="Donut chart of healthy versus diseased predictions"></canvas>
+          </div>
+          <div class="panel chart-panel">
+            <div class="chart-head"><h3>Which model you use</h3><span class="chart-tag">ALL TIME</span></div>
+            <canvas id="chart-bars" role="img" aria-label="Bar chart of predictions per YOLO model"></canvas>
+          </div>
+          <div class="panel chart-panel chart-panel-wide">
+            <div class="chart-head"><h3>Checks in the last 7 days</h3><span class="chart-tag">DAILY</span></div>
+            <canvas id="chart-line" role="img" aria-label="Line chart of predictions over the last seven days"></canvas>
+          </div>
+        </div>
+
+        <div class="panel recent-panel">
+          <div class="chart-head"><h3>Your latest checks</h3><span class="chart-tag">LATEST 5</span></div>
+          <div class="recent-list" id="dash-recent"></div>
+          <p class="empty-inline" id="dash-empty">No checks recorded yet — the charts will fill in after your first look‑up.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= CTA ============================= -->
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div>
+          <p class="kicker kicker-light">MCA · MINOR PROJECT</p>
+          <h2>Healthy plants start with <span>a closer look.</span></h2>
+        </div>
+        <a class="btn btn-lime" href="#detect">Check a leaf now <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <a class="brand brand-footer" href="#home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <path d="M25.4 4.6C16.5 4.9 9.4 7.4 6.8 13.6c-1.7 4 .1 8.8 4.4 10.2 6.8 2.1 13.4-4.4 14.2-19.2Z"/>
+              <path class="brand-vein" d="M8.6 24.2c4.5-5.7 8.6-9 14.7-13"/>
+            </svg>
+          </span>
+          <span class="brand-word">Chilli<span class="brand-accent">AI</span></span>
+        </a>
+        <p>A small, honest field companion for chilli growers. Made as an MCA minor project, and shared in the hope it’s useful to someone tending real plants.</p>
+        <p class="footer-meta">MCA Minor Project · Department of Computer Science</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#about">About the project</a>
+        <a href="#models">Meet the models</a>
+        <a href="#detect">Check a leaf</a>
+        <a href="#dashboard">Your dashboard</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Built with</h4>
+        <span>HTML5 · CSS3 · JavaScript</span>
+        <span>Python · Flask REST API</span>
+        <span>YOLOv5 · YOLOv7 · YOLOv8</span>
+        <span>OpenCV · NumPy</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Say hello</h4>
+        <a href="https://github.com/your-username/chilli-ai" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+        <a href="mailto:your.name@example.com">your.name@example.com</a>
+        <span>University of Science &amp; Technology, Meghalaya</span>
+        <span>Service: 127.0.0.1:8000</span>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="copyright-year"></span> Chilli AI · Academic demonstration</span>
+      <span>A screening aid only — not a substitute for professional diagnosis.</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript-note">Chilli AI needs JavaScript enabled to upload photos and display results.</p>
+  </noscript>
+</body>
+</html>

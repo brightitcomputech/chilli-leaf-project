@@ -1,0 +1,1 @@
+Copy your trained YOLOv8 classification checkpoint here as best.pt.

@@ -1,0 +1,18 @@
+ultralytics>=8.4.224,<9.0.0
+streamlit>=1.32.0
+Flask>=3.0.0,<4.0.0
+pillow>=10.0.0
+numpy==2.0.2
+pandas==2.2.3
+scikit-learn==1.5.2
+scipy==1.14.1
+opencv-python==4.10.0.84
+matplotlib==3.9.2
+PyYAML>=6.0
+tqdm>=4.66.0
+tensorboard>=2.12.0,<3.0
+
+# Optional: only needed for scripts/export_mobile.py (mobile-friendly ONNX/TFLite export)
+# onnx>=1.15.0
+# onnxruntime>=1.17.0
+# tensorflow>=2.16.0 ; for the --formats tflite path

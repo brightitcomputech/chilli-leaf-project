@@ -1,0 +1,7 @@
+{
+  "model": "YOLOv8-cls",
+  "task": "classification",
+  "split": "test",
+  "top1_accuracy": 0.9476439952850342,
+  "top5_accuracy": 1.0
+}
